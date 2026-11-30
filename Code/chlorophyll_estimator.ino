@@ -1,100 +1,78 @@
 
 #include <LiquidCrystal.h>
 
-// Initialize LCD: RS, E, D4, D5, D6, D7
+// LCD connections: RS, E, D4, D5, D6, D7
 LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
 
-// Define component pins
-const int RED_LED = 8;
-const int IR_LED = 9;
-const int SENSOR = A0;
+// Pin definitions
+const int sensorPin = A0;
+const int redLED = 6;
+const int irLED = 7;
 
-// Variables for sensor readings
-int redValue = 0;
-int irValue = 0;
-
-// Function to read sensor 10 times
-// and calculate the average value
-int readSensor() {
-  long total = 0;
-
-  for (int i = 0; i < 10; i++) {
-    total += analogRead(SENSOR);
-    delay(20);
-  }
-
-  return total / 10;
-}
-
-// Initial setup
 void setup() {
-  pinMode(RED_LED, OUTPUT);
-  pinMode(IR_LED, OUTPUT);
-
   Serial.begin(9600);
 
   lcd.begin(16, 2);
 
-  // Display project title
-  lcd.print("Optical");
+  pinMode(redLED, OUTPUT);
+  pinMode(irLED, OUTPUT);
+
+  // Startup message
+  lcd.setCursor(0, 0);
+  lcd.print("OPTICAL SENSOR");
   lcd.setCursor(0, 1);
-  lcd.print("Chlorophyll");
+  lcd.print("System Ready");
   delay(2000);
   lcd.clear();
-
-  Serial.println("Optical Chlorophyll Estimator");
-  Serial.println("System initialized");
 }
 
-// Main program
 void loop() {
 
-  // Turn on red LED and read sensor
-  digitalWrite(RED_LED, HIGH);
+  // 1. Measure light under the red LED
+  digitalWrite(irLED, LOW);
+  digitalWrite(redLED, HIGH);
+  delay(500);
+
+  int redValue = analogRead(sensorPin);
+
+  digitalWrite(redLED, LOW);
   delay(200);
 
-  redValue = readSensor();
+  // 2. Measure light under the infrared LED
+  digitalWrite(irLED, HIGH);
+  delay(500);
 
-  digitalWrite(RED_LED, LOW);
-  delay(100);
+  int irValue = analogRead(sensorPin);
 
-  // Turn on second LED and read sensor
-  digitalWrite(IR_LED, HIGH);
+  digitalWrite(irLED, LOW);
   delay(200);
 
-  irValue = readSensor();
+  // 3. Calculate experimental optical index
+  float index = (float)redValue / (irValue + 1);
 
-  digitalWrite(IR_LED, LOW);
+  // 4. Display results on LCD
+  lcd.clear();
 
-  // Calculate optical ratio
-  float ratio = (float)irValue / (redValue + 1);
-
-  // Display readings on LCD
   lcd.setCursor(0, 0);
-  lcd.print("L1:");
+  lcd.print("RED:");
   lcd.print(redValue);
-  lcd.print(" L2:");
+  lcd.print(" IR:");
   lcd.print(irValue);
-  lcd.print(" ");
 
   lcd.setCursor(0, 1);
-  lcd.print("Ratio: ");
-  lcd.print(ratio, 2);
-  lcd.print("       ");
+  lcd.print("Index: ");
+  lcd.print(index, 2);
 
-  // Display readings in Serial Monitor
-  Serial.println("--------------------");
-  Serial.print("Red reading: ");
-  Serial.println(redValue);
+  // 5. Send results to Serial Monitor
+  Serial.print("RED: ");
+  Serial.print(redValue);
 
-  Serial.print("Second LED reading: ");
-  Serial.println(irValue);
+  Serial.print(" | IR: ");
+  Serial.print(irValue);
 
-  Serial.print("Optical ratio: ");
-  Serial.println(ratio, 3);
+  Serial.print(" | Index: ");
+  Serial.println(index, 2);
 
   delay(1000);
 }
 
-
-  
