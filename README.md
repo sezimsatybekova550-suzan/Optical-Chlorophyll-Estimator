@@ -1,114 +1,112 @@
 Optical Chlorophyll Estimator
 
-1. Project Description
+Project Overview
 
-The Optical Chlorophyll Estimator is an electronic project designed to demonstrate the principle of optical measurement of chlorophyll in plant leaves.
+The Optical Chlorophyll Estimator is an experimental Arduino-based project designed to explore how light interacts with green leaves.
 
-The system uses red and infrared light sources and an optical sensor to detect changes in light intensity. The collected data is processed by an Arduino Uno and displayed on an LCD screen.
+The project uses red and infrared LEDs and a light-dependent resistor (LDR) to collect light intensity readings. Arduino processes the readings and calculates an experimental optical index.
 
-2. Project Objectives
+Project Information
 
-* Understand the principle of optical chlorophyll measurement.
-* Use electronic components to build a light-sensing system.
-* Control LEDs and read sensor values using Arduino.
-* Process sensor readings and calculate an optical ratio.
-* Display measurement results on an LCD screen.
+ Student: Sezim Satybekova
+ Course: Electronic Components and Circuits
+ Group: EEAIR-25
+ Platform: Arduino Uno
+ Programming Language: C++
 
-3. Components Used
+Project Objective
 
-The planned physical prototype includes:
+The main objective is to build a simple optical system that demonstrates how different light sources produce different sensor readings when interacting with a green leaf.
 
-* Arduino Uno
-* Red LED
-* Infrared (IR) LED
-* BPW34 photodiode
-* LM358 operational amplifier
-* 16×2 LCD display
-* Resistors
-* Breadboard
-* Jumper wires
+The original concept is based on comparing red light (approximately 660 nm) and near-infrared light (approximately 880 nm) to explore the relationship between leaf optical properties and chlorophyll content.
 
-4. Working Principle
+Components Used
 
-The system is based on the interaction between light and plant leaves.
+ Arduino Uno
+ Red LED
+ Infrared LED
+ Light-dependent resistor (LDR)
+ 10 kΩ resistor
+ 220 Ω resistors
+ 16x2 LCD display
+ Breadboard
+ Jumper wires
 
-1. The red LED illuminates the leaf.
-2. The infrared LED provides a second light source.
-3. The BPW34 photodiode detects the light received from the leaf.
-4. The sensor signal is processed by the electronic circuit.
-5. Arduino reads the sensor values and calculates an optical ratio.
-6. The results are displayed on the LCD screen.
+Circuit Connections
 
-The optical ratio can help demonstrate differences in light absorption and reflection. Additional calibration and testing are required to estimate actual chlorophyll concentration.
+Component	Arduino connection
+LDR sensor	A0 voltage divider
+Red LED	Digital pin 6
+Infrared LED	Digital pin 7
+LCD RS	Pin 12
+LCD E	Pin 11
+LCD D4	Pin 5
+LCD D5	Pin 4
+LCD D6	Pin 3
+LCD D7	Pin 2
 
-5. Circuit Diagram and Simulation
+The LDR is connected as a voltage divider with a 10 kΩ resistor.
 
-A Tinkercad simulation was created to test the basic light-sensing principle and Arduino operation.
+How It Works
 
-Important: The current Tinkercad simulation uses an LDR photoresistor instead of the BPW34 photodiode. The LDR is used only to demonstrate changes in light intensity because the planned photodiode was not available in the simulation.
+1. Arduino activates the red LED.
+2. The LDR detects the light and sends an analog signal to pin A0.
+3. Arduino stores the red-light reading.
+4. The red LED turns off and the infrared LED turns on.
+5. The LDR takes a second reading.
+6. Arduino calculates an experimental optical index.
+7. The readings and calculated index are displayed on the LCD.
 
-The physical prototype with the BPW34 photodiode has not yet been assembled.
+Calculation
 
-6. Arduino Code
+The experimental index is calculated using:
 
-The Arduino program is available in the Code folder:
+Optical Index = Red Reading / (IR Reading + 1)
 
-Code/chlorophyll_estimator.ino
+The additional 1 prevents division by zero.
 
-The program:
+Software
 
-* Controls the red and second LED.
-* Reads sensor values.
-* Calculates an optical ratio.
-* Displays readings on the LCD.
-* Sends measurement data to the Serial Monitor.
+The project was programmed in C++ using the Arduino IDE.
 
-7. Testing Results
+The LiquidCrystal library is used to control the 16x2 LCD display.
 
-The Tinkercad simulation was used to check the basic operation of the system.
+The source code is available in:
 
-The LDR sensor responded to changes in illumination:
+code/chlorophyll_estimator.ino
 
-* Low illumination: approximately 54
-* High illumination: approximately 974
+Experimental Results
 
-The LCD display and Arduino code were also tested in the simulation.
+The prototype demonstrates that the LDR produces different analog readings under different lighting conditions.
 
-These values demonstrate light detection only. They are not actual chlorophyll measurements.
+The LCD displays:
 
-8. Individual Contribution
+ Red LED reading
+ Infrared LED reading
+ Experimental optical index
 
-Student: Sezim Satybekova
-Group: EEAIR-25
-Course: Electronic Components and Circuits
+These readings are preliminary observations and are not calibrated measurements of chlorophyll concentration.
 
-My contribution includes:
+Limitations
 
-* Project planning and component selection.
-* Studying the optical measurement principle.
-* Preparing the Arduino code.
-* Creating and testing the Tinkercad simulation.
-* Preparing project documentation and analysis.
+The prototype uses an LDR instead of a specialized photodiode or separate wavelength-sensitive sensors.
 
-9. Project Status
+An LDR responds to a broad range of light and cannot reliably distinguish red and near-infrared wavelengths.
 
-The basic Arduino program and Tinkercad simulation have been prepared and tested.
+Therefore, the calculated index is experimental and should not be interpreted as an accurate chlorophyll concentration or SPAD value.
 
-The physical prototype has not been completed because the required components, including the BPW34 photodiode, were not available in time.
+Ambient light, sensor position, LED intensity, and the distance between components can also affect the readings.
 
-The simulation uses an LDR photoresistor as a temporary alternative for demonstrating the basic light-sensing principle.
+Future Improvements
 
-10. Future Improvements
+ Replace the LDR with a suitable photodiode or wavelength-sensitive sensors.
+Use a more accurate optical measurement circuit.
+ Improve ambient-light protection.
+ Calibrate the system using a reference SPAD meter.
+ Collect more measurements from different leaves.
 
-* Assemble the physical circuit using the BPW34 photodiode.
-* Add the LM358 signal-conditioning circuit.
-* Test the red and infrared light sources separately.
-* Calibrate the sensor using real plant leaves.
-* Improve measurement accuracy.
-* Develop a reliable relationship between optical readings and chlorophyll concentration.
+Conclusion
 
-11. Conclusion
+This project demonstrates the basic principles of optical sensing, analog signal measurement, LED control, and Arduino-based data processing.
 
-This project demonstrates the basic principle of an optical light-sensing system using Arduino.
-
-The simulation helped test the sensor response, Arduino program, and LCD display. Although the physical prototype has not yet been completed, the project provides a foundation for developing a more accurate optical chlorophyll measurement device.
+Although the prototype has limitations, it provides a foundation for developing a more accurate optical leaf-analysis system.
