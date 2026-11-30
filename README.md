@@ -110,3 +110,6 @@ Conclusion
 This project demonstrates the basic principles of optical sensing, analog signal measurement, LED control, and Arduino-based data processing.
 
 Although the prototype has limitations, it provides a foundation for developing a more accurate optical leaf-analysis system.
+Project Demonstration Video
+
+Watch the Optical Chlorophyll Estimator demonstration
